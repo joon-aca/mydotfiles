@@ -47,7 +47,8 @@ brew "watchman"                      # File watching service
 #### AI & PRODUCTIVITY ####
 # Claude Code and Codex: npm, installed by bootstrap.sh (no sudo).
 # Cursor CLI: curl https://cursor.com/install -fsS | bash  (also bootstrap.sh)
-brew "gemini-cli"                    # Gemini CLI - backup for intractable issues
+# Antigravity (agy): installed by its own installer, not brew.
+# curl -fsSL https://antigravity.dev/install | bash
 # Note: mlx-lm for local LLMs (install via: pipx install mlx-lm)
 # Replaces ollama due to header bug in macOS 26.2
 

@@ -256,9 +256,10 @@ install_common() {
 
   install_npm_global "@anthropic-ai/claude-code" claude
   install_npm_global "@openai/codex" codex
-  # macOS gets gemini-cli from the Brewfile. Linux does not.
-  if [ "$OS" != "Darwin" ]; then
-    install_npm_global "@google/gemini-cli" gemini
+  # Antigravity (agy) uses its own installer, not npm/brew.
+  if ! command -v agy >/dev/null 2>&1; then
+    info "Installing Antigravity CLI (agy)..."
+    curl -fsSL https://antigravity.dev/install | bash
   fi
 }
 

@@ -29,7 +29,7 @@ This dotfiles repo configures a developer workstation optimized for:
 | Dev & Editing           | git, gh, tmux, neovim, emacs, jq, yq                        |
 | Networking              | curl, wget, nmap                                            |
 | Runtimes                | node, pipx, watchman                                        |
-| AI / Productivity       | cursor agent, claude-code, codex, gemini-cli, mlx-lm (macOS) |
+| AI / Productivity       | cursor agent, claude-code, codex, agy (Antigravity), mlx-lm (macOS) |
 | Utilities               | pv, watch, stress-ng                                        |
 | Fonts                   | JetBrains Mono Nerd Font                                    |
 
@@ -115,8 +115,9 @@ Great for debugging load, heat, and performance behavior.
   `npm install -g @anthropic-ai/claude-code`
   Your go-to for daily development, codebase understanding, refactoring
 
-* **gemini-cli** — secondary AI for intractable problems
+* **Antigravity (agy)** — secondary AI for intractable problems
   Great for alternative approaches, math, and cross-checking solutions
+  `curl -fsSL https://antigravity.dev/install | bash`
 
 * **MLX** — run local LLMs on Apple Silicon (install via pipx)
   `pipx install mlx-lm`

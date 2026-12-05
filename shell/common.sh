@@ -32,6 +32,12 @@ case "$(uname -s)" in
 esac
 export _OS
 
+# The Ghostty snap sets GDK_PIXBUF_MODULE_FILE to its own snap cache. Everything
+# launched from the shell inherits it, which breaks GTK apps such as the browser.
+case "${GDK_PIXBUF_MODULE_FILE:-}" in
+  */snap/*) unset GDK_PIXBUF_MODULE_FILE ;;
+esac
+
 if [ "$_OS" = "mac" ] && [ -d /opt/homebrew/bin ]; then
   path_prepend /opt/homebrew/sbin
   path_prepend /opt/homebrew/bin

@@ -90,10 +90,14 @@ install_linux() {
   sudo apt-get install -y \
     zsh zsh-autosuggestions zsh-syntax-highlighting \
     bat ripgrep fd-find fzf \
-    tmux emacs-nox btop htop \
+    tmux btop htop \
     git gh neovim \
     jq shfmt tree watch pv nmap wget pipx \
     nodejs curl unzip
+
+  # emacs-nox without recommends: otherwise it pulls in mailutils -> postfix,
+  # whose interactive debconf prompt stalls the bootstrap
+  sudo apt-get install -y --no-install-recommends emacs-nox
 
   # Symlink fd/bat naming quirks on Ubuntu
   mkdir -p "$HOME/.local/bin"

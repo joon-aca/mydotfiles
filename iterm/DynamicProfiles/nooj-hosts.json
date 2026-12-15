@@ -1,0 +1,66 @@
+{
+  "Profiles": [
+    {
+      "Name": "sparky",
+      "Guid": "E1A27AD1-AB65-4943-9864-198C9ACA553E",
+      "Tags": [
+        "nooj"
+      ],
+      "Badge Text": "sparky",
+      "Badge Color": {
+        "Red Component": 1,
+        "Green Component": 0.149,
+        "Blue Component": 0,
+        "Alpha Component": 0.5,
+        "Color Space": "sRGB"
+      },
+      "Badge Color (Dark)": {
+        "Red Component": 1,
+        "Green Component": 0.149,
+        "Blue Component": 0,
+        "Alpha Component": 0.5,
+        "Color Space": "sRGB"
+      },
+      "Badge Color (Light)": {
+        "Red Component": 1,
+        "Green Component": 0.149,
+        "Blue Component": 0,
+        "Alpha Component": 0.5,
+        "Color Space": "sRGB"
+      },
+      "Custom Command": "Yes",
+      "Command": "ssh sparky"
+    },
+    {
+      "Name": "spike",
+      "Guid": "6F3C2B9E-4D7A-4E1F-9B2C-8A5D0E7F1C34",
+      "Tags": [
+        "nooj"
+      ],
+      "Badge Text": "spike",
+      "Badge Color": {
+        "Red Component": 1,
+        "Green Component": 0.149,
+        "Blue Component": 0,
+        "Alpha Component": 0.5,
+        "Color Space": "sRGB"
+      },
+      "Badge Color (Dark)": {
+        "Red Component": 1,
+        "Green Component": 0.149,
+        "Blue Component": 0,
+        "Alpha Component": 0.5,
+        "Color Space": "sRGB"
+      },
+      "Badge Color (Light)": {
+        "Red Component": 1,
+        "Green Component": 0.149,
+        "Blue Component": 0,
+        "Alpha Component": 0.5,
+        "Color Space": "sRGB"
+      },
+      "Custom Command": "Yes",
+      "Command": "ssh spike"
+    }
+  ]
+}

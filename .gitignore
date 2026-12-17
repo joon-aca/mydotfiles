@@ -14,6 +14,8 @@
 #   this machine's shell: ~/.zshrc.local
 #   this machine's git credentials: ~/.config/git/config.local
 iterm2/
+#   iTerm profiles (project paths, host aliases): mydotfiles-private
+iterm/
 ssh/
 claude/.claude.json
 

@@ -60,11 +60,8 @@ install_mac() {
   # fzf key bindings
   "$(brew --prefix)/opt/fzf/install" --all --no-bash --no-fish --no-update-rc
 
-  # iTerm2 Dynamic Profiles: symlink each profile JSON (macOS only)
-  mkdir -p "$HOME/Library/Application Support/iTerm2/DynamicProfiles"
-  for profile in "$DOTFILES/iterm/DynamicProfiles/"*.json; do
-    ln -sf "$profile" "$HOME/Library/Application Support/iTerm2/DynamicProfiles/$(basename "$profile")"
-  done
+  # iTerm2 Dynamic Profiles are personal (project paths, host aliases):
+  # they live in the private companion repo — see setup_private.
 
   # SSH identity is provisioned separately by macos-ssh-vault.
   # Only show the hint if the vault hasn't already been deployed here.
@@ -218,6 +215,60 @@ EOF
   info "Wrote $file"
 }
 
+# ─── Private companion repo (personal, not secret) ───
+# Applied only when it's on disk. If it isn't, offer to clone it — but only on
+# an interactive run, default No, so VMs and unattended installs never get it.
+# A "no" is remembered; delete $PRIVATE_DECLINED to be asked again.
+PRIVATE="$HOME/.mydotfiles-private"
+PRIVATE_DECLINED="$HOME/.config/mydotfiles/private-declined"
+
+offer_private_clone() {
+  if [ -f "$PRIVATE_DECLINED" ]; then
+    info "Private dotfiles: declined on this machine (rm $PRIVATE_DECLINED to be asked again)"
+    return 1
+  fi
+  if [ ! -t 0 ] || [ ! -t 1 ]; then
+    info "Private dotfiles: not cloned (non-interactive run)"
+    return 1
+  fi
+  if ! command -v gh >/dev/null 2>&1; then
+    info "Private dotfiles: not cloned (gh not installed)"
+    return 1
+  fi
+
+  # Same owner as this public repo, so nothing personal is hardcoded here.
+  local owner repo
+  owner="$(git -C "$DOTFILES" remote get-url origin | sed -E 's#(git@github\.com:|https://github\.com/)([^/]+)/.*#\2#')"
+  repo="$owner/$(basename "$PRIVATE" | sed 's/^\.//')"
+  # Doubles as the auth check: `gh auth status` fails if *any* stored account
+  # is stale, even when the active one works.
+  if ! gh repo view "$repo" >/dev/null 2>&1; then
+    info "Private dotfiles: $repo not reachable (gh not signed in, or no access)"
+    return 1
+  fi
+
+  local reply
+  printf "\033[1;33m? Clone private dotfiles %s into %s? Personal machines only. [y/N] \033[0m" "$repo" "$PRIVATE"
+  read -r reply
+  case "$reply" in
+    [yY]|[yY][eE][sS])
+      gh repo clone "$repo" "$PRIVATE"
+      ;;
+    *)
+      mkdir -p "$(dirname "$PRIVATE_DECLINED")"
+      date >"$PRIVATE_DECLINED"
+      info "Private dotfiles: skipped (remembered in $PRIVATE_DECLINED)"
+      return 1
+      ;;
+  esac
+}
+
+setup_private() {
+  if [ -d "$PRIVATE/.git" ] || offer_private_clone; then
+    "$PRIVATE/install.sh"
+  fi
+}
+
 # Install a global npm CLI into the user prefix. Never sudo.
 install_npm_global() {
   local pkg="$1" bin="$2"
@@ -298,6 +349,7 @@ setup_home() {
 
 # ─── Main ────────────────────────────────────────────
 setup_home
+setup_private
 
 if [[ "${1:-}" != "--home-only" && "${1:-}" != "-h" ]]; then
   case "$OS" in

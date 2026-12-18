@@ -349,7 +349,6 @@ setup_home() {
 
 # ─── Main ────────────────────────────────────────────
 setup_home
-setup_private
 
 if [[ "${1:-}" != "--home-only" && "${1:-}" != "-h" ]]; then
   case "$OS" in
@@ -357,10 +356,16 @@ if [[ "${1:-}" != "--home-only" && "${1:-}" != "-h" ]]; then
     Linux)  install_linux ;;
     *)      error "Unsupported OS: $OS" ;;
   esac
+  # Package setup provides gh on fresh machines; only then offer the private repo.
+  setup_private
   install_common
   "$DOTFILES/claude/install-claude.sh"
-elif command -v jq &>/dev/null; then
-  "$DOTFILES/claude/install-claude.sh"
 else
-  warn "jq not found — skipping Claude settings generation. Re-run claude/install-claude.sh after installing jq."
+  # Keep home-only runs independent of package installation, as before.
+  setup_private
+  if command -v jq &>/dev/null; then
+    "$DOTFILES/claude/install-claude.sh"
+  else
+    warn "jq not found — skipping Claude settings generation. Re-run claude/install-claude.sh after installing jq."
+  fi
 fi

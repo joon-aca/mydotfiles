@@ -157,7 +157,7 @@ This is macOS-only. Linux servers don't get the vault — they only need `mydotf
 This repo is public. Anything personal but not secret goes in the private repo `mydotfiles-private` instead: iTerm2 project and host profiles, private repo names, local paths. Bootstrap picks it up from `~/.mydotfiles-private`:
 
 * **Already cloned:** `bootstrap.sh` runs its `install.sh`.
-* **Not cloned:** on an interactive run with `gh` signed in, bootstrap asks whether to clone it (default **No**). If you say no, it's remembered in `~/.config/mydotfiles/private-declined`. Non-interactive runs (VMs, CI) never clone it.
+* **Not cloned:** on an interactive run, bootstrap asks whether to clone it (default **No**). If `gh` isn't signed in yet (a fresh machine), saying yes runs `gh auth login` first. If you say no, it's remembered in `~/.config/mydotfiles/private-declined`. Non-interactive runs (VMs, CI) never clone it.
 
 `iterm/` is gitignored here so personal profiles can't land in this repo by accident.
 

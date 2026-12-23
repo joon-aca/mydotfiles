@@ -240,18 +240,35 @@ offer_private_clone() {
   local owner repo
   owner="$(git -C "$DOTFILES" remote get-url origin | sed -E 's#(git@github\.com:|https://github\.com/)([^/]+)/.*#\2#')"
   repo="$owner/$(basename "$PRIVATE" | sed 's/^\.//')"
-  # Doubles as the auth check: `gh auth status` fails if *any* stored account
-  # is stale, even when the active one works.
-  if ! gh repo view "$repo" >/dev/null 2>&1; then
-    info "Private dotfiles: $repo not reachable (gh not signed in, or no access)"
-    return 1
+  # Signed in = the *active* account has a token. Not `gh auth status`: that
+  # fails if any stored account is stale, even when the active one works.
+  local signed_in=1 sign_in_note=""
+  gh auth token --hostname github.com >/dev/null 2>&1 || signed_in=0
+  if [ "$signed_in" = 1 ]; then
+    if ! gh repo view "$repo" >/dev/null 2>&1; then
+      info "Private dotfiles: $repo not reachable with the active gh account (check: gh auth status)"
+      return 1
+    fi
+  else
+    # A fresh machine: brew/apt just installed gh, nobody has signed in yet.
+    sign_in_note=" Signs in to GitHub first."
   fi
 
   local reply
-  printf "\033[1;33m? Clone private dotfiles %s into %s? Personal machines only. [y/N] \033[0m" "$repo" "$PRIVATE"
+  printf "\033[1;33m? Clone private dotfiles %s into %s? Personal machines only.%s [y/N] \033[0m" "$repo" "$PRIVATE" "$sign_in_note"
   read -r reply
   case "$reply" in
     [yY]|[yY][eE][sS])
+      if [ "$signed_in" = 0 ]; then
+        if ! gh auth login --hostname github.com; then
+          warn "Private dotfiles: GitHub sign-in failed — re-run bootstrap.sh to try again"
+          return 1
+        fi
+        if ! gh repo view "$repo" >/dev/null 2>&1; then
+          warn "Private dotfiles: signed in, but this account can't see $repo — re-run bootstrap.sh after switching accounts (gh auth switch)"
+          return 1
+        fi
+      fi
       gh repo clone "$repo" "$PRIVATE"
       ;;
     *)

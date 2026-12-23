@@ -2,9 +2,10 @@
 
 These apply to Claude Code, Codex, Cursor, and any other agent working in this repo. `AGENTS.md` is a symlink to this file.
 
-## Git commits
+## Git commits and branches
 - Do NOT add AI credits (`Co-Authored-By:` trailers, "Made with Cursor", model names, or similar) to commit messages.
 - Group commits logically when it makes sense — e.g. keep tests in a separate commit from implementation, but don't be rigid about it.
+- Never put an agent or tool name (`codex`, `claude`, `cursor`, `copilot`, model names, etc.) in branch names, tags, file names, code, scripts or docs. Name branches for the work (`release/1.0.0-rc.1`, `fix/spa-direct-links`). If a tool defaults to a prefix such as `codex/`, rename the branch before the first commit, and never bake a tool prefix into project tooling.
 
 ## Tool usage
 - NEVER use the `-E` flag with `rg`. Extended regex is the default.
